@@ -84,7 +84,8 @@ select{font:inherit;padding:10px;border-radius:6px;border:1px solid var(--line);
 #home .card button, #home .card select{width:100%;min-height:46px;box-sizing:border-box;font-size:1rem;padding-top:10px;padding-bottom:10px}
 #home .card .feldknopf{font-size:1rem}
 #home .card .row.unten{flex-wrap:nowrap}
-#sbKarte .row.unten button{flex:1 1 0;min-width:0;width:auto}
+#sbKarte .row.unten{flex-direction:column;flex-wrap:nowrap}
+#sbKarte .row.unten button{flex:0 0 auto;width:100%;min-width:0}
 #home .ausricht{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;column-gap:46px;row-gap:8px}
 @media (max-width:440px){#home .ausricht{column-gap:8px}}
 #home .ausricht > .knopfschalter{white-space:normal}
@@ -232,7 +233,13 @@ html.fs-gross{font-size:18px}
 #einstBtn svg{width:20px;height:20px}
 .einstOverlay{position:fixed;inset:0;z-index:80;background:rgba(10,16,22,.45);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 12px}
 .einstOverlay.hide{display:none}
-.einstPanel{background:var(--paper);color:var(--ink);width:100%;max-width:560px;border-radius:14px;padding:18px 18px 22px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.einstPanel{background:var(--paper);color:var(--ink);width:100%;max-width:560px;border-radius:14px;padding:18px 18px 22px;border:1px solid var(--line);border-top:5px solid var(--teal);box-shadow:0 0 0 1px rgba(255,255,255,.06),0 12px 40px rgba(0,0,0,.35)}
+.einstKopf{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.frageDialog{position:fixed;inset:0;z-index:90;background:rgba(10,16,22,.5);display:flex;align-items:center;justify-content:center;padding:16px}
+.frageDialog .einstPanel{max-width:400px;border-top-color:var(--flag)}
+.frageDialog p{margin:0 0 6px}
+.frageDialog .einstKnoepfe{margin-top:16px}
+.frageDialog .gefahr{background:var(--flag);border-color:var(--flag);color:#fff;font-weight:600}
 .einstKopf{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .einstKopf h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:1.3rem;margin:0}
 .einstPanel h3{font-size:.95rem;margin:20px 0 8px}
@@ -270,8 +277,9 @@ html.fs-gross{font-size:18px}
 .adventKarte{display:none}
 .xmas .adventKarte{display:block;margin-bottom:14px;border-left:4px solid #1F6B45}
 .adventKopf{display:flex;align-items:center;gap:14px;cursor:pointer}
-.adventKal{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:14px}
-.adventKal button{aspect-ratio:1;min-height:0;min-width:0;width:100%;padding:0;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:600;box-shadow:none;border:2px solid transparent}
+.adventKal{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:10px}
+@media (min-width:600px){.adventKal{grid-template-columns:repeat(12,1fr);gap:6px}.adventKal button{font-size:.8rem}}
+.adventKal button{aspect-ratio:1;min-height:0;min-width:0;width:100%;padding:0;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:600;box-shadow:none;border:2px solid transparent;border-radius:6px}
 .adventKal .auf{background:#1F6B45;color:#fff;border-color:#1F6B45}
 .adventKal .verpasst{background:#fff;color:#B3261E;border-color:#B3261E}
 .adventKal .heute{background:#B3261E;color:#fff;border-color:#B3261E;box-shadow:0 0 0 2px #fff,0 0 0 4px #B3261E}
@@ -279,9 +287,16 @@ html.fs-gross{font-size:18px}
 .adventKal .zu{background:#EEF2F4;color:#9AA7B0;border-color:#EEF2F4;cursor:default;opacity:1}
 .adventInfo{font-size:.78rem;color:var(--muted);margin:12px 0 0}
 .adventKarte.vorab{cursor:default}
-.adventTuer{flex:0 0 auto;width:54px;height:54px;border-radius:10px;background:#B3261E;color:#fff;font-weight:700;font-size:1.45rem;display:flex;align-items:center;justify-content:center;border:2px dashed rgba(255,255,255,.75);box-shadow:inset 0 0 0 3px #B3261E}
+.adventTuer{flex:0 0 auto;width:44px;height:44px;border-radius:9px;background:#B3261E;color:#fff;font-weight:700;font-size:1.2rem;display:flex;align-items:center;justify-content:center;border:2px dashed rgba(255,255,255,.75);box-shadow:inset 0 0 0 3px #B3261E}
 .adventKarte.vorab .adventTuer{background:#1F6B45;box-shadow:inset 0 0 0 3px #1F6B45;font-size:1.1rem}
-.adventKarte .q{margin:0 0 2px}
+.adventKarte .q{margin:0 0 2px;font-size:1rem}
+.adventKopf{gap:12px}
+.adventInfo{margin-top:8px !important}
+#home:not(.hide),#patho:not(.hide){display:flow-root}
+#home > .countdown,#patho > .countdown{margin-top:18px}
+#home > .countdown:not(.hide) + .adventKarte{margin-top:0}
+.xmas #home > .adventKarte{margin-top:18px}
+.xmas #home > .countdown:not(.hide) + .adventKarte{margin-top:0}
 .adventKarte .note{margin:0}
 #lichter{display:none}
 .xmas #lichter{display:block}
@@ -4011,7 +4026,7 @@ document.addEventListener("touchend", e => {
 startseite();
 
 // ---- Update-Prüfung: holt beim Öffnen und beim Zurückholen der App die aktuelle Version ----
-const APP_VERSION = "2026-12-01.7";
+const APP_VERSION = "2026-12-01.11";
 byId("versionInfo").textContent = "Stand " + APP_VERSION.slice(8,10) + "." + APP_VERSION.slice(5,7) + "." + APP_VERSION.slice(0,4) + " (" + APP_VERSION.split(".")[1] + ")";
 
 // ===== Weihnachtsedition: läuft automatisch vom 26.11. bis 10.01., danach altes Design =====
@@ -4171,6 +4186,18 @@ function adventZeigen(){
 }
 (function(){
 })();
+function frageDialog(titel, text, okText, gefahr){
+  return new Promise(res => {
+    const d = document.createElement("div"); d.className = "frageDialog"; d.setAttribute("role", "alertdialog");
+    d.innerHTML = '<div class="einstPanel"><p><b></b></p><p class="note"></p><div class="einstKnoepfe"><button class="nein">Abbrechen</button><button class="ja"></button></div></div>';
+    d.querySelector("b").textContent = titel; d.querySelector(".note").textContent = text;
+    const ja = d.querySelector(".ja"); ja.textContent = okText; ja.className = "ja " + (gefahr ? "gefahr" : "primary");
+    const zu = v => { d.remove(); res(v); };
+    ja.onclick = () => zu(true); d.querySelector(".nein").onclick = () => zu(false);
+    d.addEventListener("click", e => { if (e.target === d) zu(false); });
+    document.body.appendChild(d);
+  });
+}
 // ===== Einstellungen: Schrift, Darstellung, Prüfungstermine, Weihnachtslook, Lernstand sichern/laden/zurücksetzen =====
 const SAEULEN_NAMEN = {parietal: "Parietal", cranio: "Cranio-Sacral", hirnnerven: "Hirnnerven", viszeral: "Viszeral", patho: "Pathologie"};
 function einstLesen(k){ try { return localStorage.getItem(k); } catch(e) { return null; } }
@@ -4232,8 +4259,10 @@ function countdownZeigen(elId, s){
   RESET.forEach(([k, name, saeulen]) => {
     const b = document.createElement("button");
     b.textContent = "↺ " + name;
-    b.onclick = () => {
-      if (!confirm("Lernstand für " + name + " wirklich löschen?\nBewertungen, Statistik und angefangene Prüfungen" + (k === "cranio" || k === "parietal" || k === "viszeral" ? " sowie der Adventskalender" : "") + " gehen auf diesem Gerät verloren.")) return;
+    b.onclick = async () => {
+      const zusatz = (k === "cranio" || k === "parietal" || k === "viszeral") ? ", der Adventskalender" : "";
+      if (!await frageDialog("Lernstand für " + name + " zurücksetzen?", "Bewertungen, Statistik, schwache Fragen, angefangene Prüfungen" + zusatz + " dieser Säule werden auf diesem Gerät gelöscht.", "Weiter")) return;
+      if (!await frageDialog("Wirklich zurücksetzen?", "Das lässt sich nicht rückgängig machen – außer du hast vorher den Lernstand gesichert.", "Ja, endgültig löschen", true)) return;
       try {
         Object.keys(localStorage).forEach(key => {
           if (saeulen.some(s => key === "bao_stats_" + s || key === "bao_hist_" + s || key === "bao_laufend_" + s || (key.indexOf("bao_advent_") === 0 && key.endsWith("_" + s)))) localStorage.removeItem(key);
@@ -6181,6 +6210,18 @@ const ALTE_PRUEFUNGEN = {
       "Wie heißt der Wirbelkanal im Sacrum und was läuft durch ihn hindurch?",
       "Patient mit Schädelhirntrauma: Welche Fragen sind in der Anamnese wichtig und welche Symptome können auftreten?",
       "Welche Dysfunktion kann der Patient aus Frage 9 aufzeigen und welche Behandlungstechniken wären sinnvoll?"
+    ],
+    "2019": [
+      "Mit welchen Hirnnerven steht das Os temporale anatomisch in Verbindung?",
+      "Nenne die venösen Abflüsse der Fossa nasalis – extracraniell und intracraniell.",
+      "Beschreibe die Bewegung der Basis des Os sphenoidale während der Exhalationsphase des CRI. Wo liegt die Achse?",
+      "Welche Knochen sind an der Bildung der Orbita beteiligt?",
+      "Nenne Möglichkeiten, wie ein Vertical Strain an der SSB sekundär entstehen kann.",
+      "Nenne Warnsymptome (mind. 6) für einen Tumor oder eine Blutung im ZNS.",
+      "a) Welche Einzelteile des Os occipitale bestehen bei der Geburt? b) Welche Anteile davon sind membranösen bzw. knorpeligen Ursprungs?",
+      "Patient mit Ein- und Durchschlafproblemen, in der Diagnostik zeigt sich eine SSB-Kompression: Welche Zusammenhänge sind möglich?",
+      "Woraus besteht das Filum terminale und wo setzt sein Ende an?",
+      "Tinnitus: a) Welche Auslöser kennst du? b) Welche osteopathischen Möglichkeiten für eine Behandlung gibt es?"
     ]
   },
   parietal: {
