@@ -4026,7 +4026,7 @@ document.addEventListener("touchend", e => {
 startseite();
 
 // ---- Update-Prüfung: holt beim Öffnen und beim Zurückholen der App die aktuelle Version ----
-const APP_VERSION = "2026-12-01.11";
+const APP_VERSION = "2026-12-01.13";
 byId("versionInfo").textContent = "Stand " + APP_VERSION.slice(8,10) + "." + APP_VERSION.slice(5,7) + "." + APP_VERSION.slice(0,4) + " (" + APP_VERSION.split(".")[1] + ")";
 
 // ===== Weihnachtsedition: läuft automatisch vom 26.11. bis 10.01., danach altes Design =====
@@ -6186,6 +6186,44 @@ const PATHO_GLIEDERUNG = [
 
 // ---- Alte Prüfungen (nur Fragen, noch ohne Antworten) ----
 const ALTE_PRUEFUNGEN = {
+  hirnnerven: {
+    "2025": [
+      "Bitte nenne die Foramina (und anders heißende Durchtrittsstellen) des Temporale und welche Nerven und Gefäße hinein- oder hinausziehen.",
+      "Wie wird die Glandula lacrimalis innerviert? Sensibel und parasympathisch. Bitte beschreibe den genauen Verlauf der Nerven.",
+      "Ein neugeborenes Baby kann schlecht oder gar nicht saugen. An welchen Hirnnerv denkst du und wie kommt es zu dieser Störung?",
+      "Bitte nenne die „Klippen“ für den Vagus.",
+      "Der Sympathicus für den Kopf. Bitte beschreibe den gesamten Weg ausführlich.",
+      "Welche nervalen Strukturen sind für die sensible Innervation der Fossa nasalis verantwortlich und wie ist ihr Verlauf? Bitte beschreibe ausführlich.",
+      "Ein Patient hat eine schwere Entzündung der Glandula parotidea durchgemacht. Welcher/welche Hirnnerven könnten dadurch geschädigt sein? Und was wären die Symptome?",
+      "Ein Patient klagt nach einem längeren Sonnenbad ohne Kopfbedeckung über Kopfschmerzen, Übelkeit und Erbrechen. An welchen Hirnnerv denkst du? Bitte beschreibe die Zusammenhänge.",
+      "Eine ältere Dame kommt zu dir und berichtet, dass sie schon seit längerer Zeit nicht mehr richtig singen kann. Woran denkst du? Bitte erkläre ausführlich! Und was tust du?",
+      "Der Nervus glossopharyngeus. Bitte beschreibe seinen gesamten Verlauf und welche Strukturen er mit welchen Qualitäten innerviert."
+    ],
+    "2019": [
+      "Woher stammt die sympathische Innervation des Mittelohrs und wie wirkt der Sympathicus dort? Bitte beschreibe den gesamten Verlauf.",
+      "Was verstehst du unter dem Begriff Kulissenphänomen und welcher Hirnnerv ist betroffen? Zeichnung ist erwünscht!",
+      "Ein Patient kommt zu dir mit einem trockenen Auge einseitig. An welche Zusammenhänge denkst du? Bitte beschreibe ausführlich mit Nervenverlauf. Und was wäre zu tun?",
+      "Von welchen Ästen welcher Hirnnerven wird die vordere Schädelgrube und die Falx cerebri sensibel innerviert? Bitte beschreibe den genauen Verlauf.",
+      "Welche Ganglien haben knöchernen Kontakt zum Os temporale?",
+      "Welcher Hirnnerv ist an der Blutdruckregulation für den Kopf wesentlich beteiligt? Bitte erkläre ausführlich.",
+      "Welche nervalen Strukturen sind für die vegetative Innervation der Fossa nasalis verantwortlich und aus welcher Region stammen sie? Bitte beschreibe ausführlich mit Nervenverlauf.",
+      "Nenne bitte die Foramina (und anders heißende Durchtrittsstellen) des Sphenoid und welche Nerven und Gefäße hinein- oder hinausziehen.",
+      "Ein neugeborenes Baby hat große Probleme beim Stillen, es kann nicht richtig saugen und verschluckt sich häufig. An welche Hirnnerven denkst du und wie kann es zu dieser Störung kommen? Bitte genaue Beschreibung, Zeichnung möglich.",
+      "Bitte beschreibe die „Klippen“, die Stellen, wo der Nerv gestört werden kann, für den Nervus vagus."
+    ],
+    "?": [
+      "Ein neugeborenes Baby verschluckt sich immer wieder. Außerdem hat es Verdauungsprobleme. An welche Hirnnerven denkst du und bitte erkläre, wie es zu dieser Störung kommen kann.",
+      "Das Ganglion oticum. Von welchem Hirnnerv wird es innerviert und wie ist dessen genauer Verlauf dorthin?",
+      "Bitte nenne die Anteile des Parasympathicus, bitte genaue Bezeichnung.",
+      "Bitte nenne die sensible Innervation der Falx cerebri und der Falx cerebelli.",
+      "Der Nervus vagus – welche Strukturen innerviert er im Bereich des Thorax und welche Wirkung hat er auf diese?",
+      "Bitte beschreibe die Innervation des Mittelohrs, sensibel, sekretorisch und „motorisch“. Bitte beschreibe, wie die Nerven heißen und wo sie herkommen (Verlauf).",
+      "Nenne bitte die Foramina (und anders heißende Durchtrittsstellen) des Occiput und welche Nerven und Gefäße hinein- oder hinausziehen.",
+      "Was verstehst du unter dem Begriff Kulissenphänomen und welcher Hirnnerv ist betroffen? Zeichnung ist erlaubt.",
+      "Aus welcher Region kommt die orthosympathische Versorgung für den Kopf? Bitte beschreibe spezifisch und ausführlich.",
+      "Der Nervus facialis mit seinem Nervus intermedius. Beschreibe bitte seinen gesamten Verlauf und welche Strukturen er mit welchen Qualitäten innerviert. Bitte ausführlich!"
+    ]
+  },
   cranio: {
     "2025": [
       "Foramina, Gefäße und Nerven des Os ethmoidale.",
@@ -6277,24 +6315,35 @@ const ALTE_PRUEFUNGEN = {
 };
 (function(){
   const $ = id => document.getElementById(id);
+  function jahreSortiert(daten){ return Object.keys(daten).sort((x, y) => (y === "?" ? -1 : x === "?" ? 1 : y.localeCompare(x))); }
+  function bezeichnung(j){ return j === "?" ? "Prüfung (?)" : "Prüfung " + j; }
   function jahreFuellen(){
-    const sel = $("altJahr"), daten = ALTE_PRUEFUNGEN[saeule] || {};
-    const jahre = Object.keys(daten).sort().reverse();
+    const sel = $("altJahr");
+    const gruppen = saeule === "cranio" || saeule === "hirnnerven" ? [["cranio", "Cranio"], ["hirnnerven", "Hirnnerven"]] : [[saeule, ""]];
     sel.innerHTML = "";
-    jahre.forEach(j => { const o = document.createElement("option"); o.value = j; o.textContent = "Prüfung " + j + " (" + daten[j].length + ")"; sel.appendChild(o); });
-    sel.disabled = !jahre.length;
-    $("altAnzeigen").disabled = !jahre.length;
-    $("altHinweis").textContent = jahre.length ? "Original-Fragen nach Jahr" : "Für diese Säule noch keine alten Prüfungen";
+    let anzahl = 0;
+    gruppen.forEach(([sk, name]) => {
+      const daten = ALTE_PRUEFUNGEN[sk] || {};
+      const jahre = jahreSortiert(daten);
+      if (!jahre.length) return;
+      const ziel = name ? document.createElement("optgroup") : sel;
+      if (name) ziel.label = name;
+      jahre.forEach(j => { const o = document.createElement("option"); o.value = sk + "|" + j; o.textContent = (name ? name + " – " : "") + bezeichnung(j) + " (" + daten[j].length + ")"; ziel.appendChild(o); anzahl++; });
+      if (name) sel.appendChild(ziel);
+    });
+    sel.disabled = !anzahl;
+    $("altAnzeigen").disabled = !anzahl;
+    $("altHinweis").textContent = anzahl ? "Original-Fragen nach Jahr" : "Für diese Säule noch keine alten Prüfungen";
   }
   // Auswahl aktuell halten, sobald die Übungsseite sichtbar wird
   new MutationObserver(() => { if (!$("home").classList.contains("hide")) jahreFuellen(); })
     .observe($("home"), {attributes: true, attributeFilter: ["class"]});
 
   $("altAnzeigen").onclick = () => {
-    const jahr = $("altJahr").value, fragen = (ALTE_PRUEFUNGEN[saeule] || {})[jahr];
+    const [sk, jahr] = $("altJahr").value.split("|"), fragen = (ALTE_PRUEFUNGEN[sk] || {})[jahr];
     if (!fragen) return;
     ["home","exam","result","start","cranioWahl"].forEach(id => $(id).classList.add("hide"));
-    $("altTitel").textContent = "Prüfung " + jahr;
+    $("altTitel").textContent = (sk === "hirnnerven" ? "Hirnnerven-" : sk === "cranio" ? "Cranio-" : "") + (jahr === "?" ? "Prüfung (?)" : "Prüfung " + jahr);
     const box = $("altListe"); box.innerHTML = "";
     fragen.forEach((f, i) => {
       const a = document.createElement("article"); a.className = "card";
