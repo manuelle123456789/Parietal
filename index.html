@@ -25,7 +25,7 @@
 :root[data-theme="dark"]{--paper:#111820;--surface:#18212A;--ink:#E2E9EE;--muted:#93A5B2;--line:#2C3945;
   --teal:#5FB3AC;--teal-soft:#1B2E2E;--flag:#E08A74;--amber:#D8B04E;--shadow:0 1px 2px rgba(0,0,0,.4);}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;font-size:1rem;line-height:1.5;-webkit-text-size-adjust:100%}
 .wrap{max-width:720px;margin:0 auto;padding:16px 16px 72px}
 header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 0 10px;border-bottom:2px solid var(--ink)}
 h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:1.4rem;margin:0;letter-spacing:-.01em}
@@ -223,6 +223,33 @@ mark{background:var(--teal-soft);color:inherit;padding:0 2px;border-radius:2px}
 .xmas #start .xmasSchalter{order:2}
 .xmasSchalter.ein{border-color:#1F6B45;color:#1F6B45}
 .xmasSchalter::before{content:"\2744";font-size:.95rem}
+/* Einstellungen */
+html.fs-klein{font-size:14.5px}
+html.fs-gross{font-size:18px}
+:root[data-theme="dark"].xmas .card::before{opacity:.85}
+.kopfRechts{display:flex;align-items:center;gap:10px}
+#einstBtn{padding:6px;min-height:0;line-height:0;border-radius:8px;box-shadow:none;background:transparent;border:1px solid var(--line);color:var(--ink);align-self:center}
+#einstBtn svg{width:20px;height:20px}
+.einstOverlay{position:fixed;inset:0;z-index:80;background:rgba(10,16,22,.45);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 12px}
+.einstOverlay.hide{display:none}
+.einstPanel{background:var(--paper);color:var(--ink);width:100%;max-width:560px;border-radius:14px;padding:18px 18px 22px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.einstKopf{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.einstKopf h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:1.3rem;margin:0}
+.einstPanel h3{font-size:.95rem;margin:20px 0 8px}
+.einstPanel .note{margin:4px 0 0}
+.seg{display:flex;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;border:0;border-radius:0;box-shadow:none;padding:9px 6px;background:var(--surface)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.aktiv{background:var(--teal);color:#fff;font-weight:600}
+.einstZeile{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.einstZeile:last-child{border-bottom:0}
+.einstZeile input[type=date]{font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.einstKnoepfe{display:flex;gap:8px;flex-wrap:wrap}
+.einstKnoepfe button{flex:1;min-width:140px}
+.einstReset button{color:var(--flag)}
+.einstMeldung{font-size:.85rem;color:var(--teal);margin:8px 0 0;min-height:1.2em}
+.countdown{display:block;margin:0 0 14px;padding:10px 14px;border-radius:10px;background:var(--teal-soft);color:var(--ink);font-size:.92rem}
+.countdown b{color:var(--teal);font-size:1.05rem}
 /* Weihnachten 2: Adventskalender, Lichterkette, Feier, Symbole, Schlitten */
 .adventKarte{display:none}
 .xmas .adventKarte{display:block;margin-bottom:14px;border-left:4px solid #1F6B45}
@@ -262,6 +289,12 @@ mark{background:var(--teal-soft);color:inherit;padding:0 2px;border-radius:2px}
 @keyframes konfetti{to{transform:translate(var(--dx),108vh) rotate(var(--rot))}}
 @media (prefers-reduced-motion: reduce){.lichterkette b{animation:none}#schlitten{display:none !important}.konfetti{display:none}}
 </style>
+<script>
+(function(){ try {
+  var t = localStorage.getItem("bao_einst_theme"); if (t === "hell") document.documentElement.setAttribute("data-theme","light"); else if (t === "dunkel") document.documentElement.setAttribute("data-theme","dark");
+  var f = localStorage.getItem("bao_einst_schrift"); if (f === "klein" || f === "gross") document.documentElement.classList.add("fs-" + f);
+} catch(e) {} })();
+</script>
 </head>
 <body>
 <div class="updatehinweis hide" id="updateHinweis" role="status">
@@ -271,8 +304,41 @@ mark{background:var(--teal-soft);color:inherit;padding:0 2px;border-radius:2px}
 <div class="wrap">
 <header>
   <h1 id="titel">Osteopathie-Prüfung BAO</h1>
-  <span class="sub" id="count"></span>
+  <div class="kopfRechts"><span class="sub" id="count"></span><button id="einstBtn" aria-label="Einstellungen" title="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
 </header>
+<div class="einstOverlay hide" id="einst" role="dialog" aria-modal="true" aria-label="Einstellungen">
+  <div class="einstPanel">
+    <div class="einstKopf"><h2>Einstellungen</h2><button id="einstZu">Fertig</button></div>
+
+    <h3>Schriftgröße</h3>
+    <div class="seg" id="segSchrift"><button data-v="klein">Klein</button><button data-v="normal">Normal</button><button data-v="gross">Groß</button></div>
+
+    <h3>Darstellung</h3>
+    <div class="seg" id="segTheme"><button data-v="auto">Automatisch</button><button data-v="hell">Hell</button><button data-v="dunkel">Dunkel</button></div>
+    <p class="note">„Automatisch“ folgt der Einstellung deines Handys.</p>
+
+    <h3>Prüfungstermine</h3>
+    <div id="einstTermine"></div>
+    <p class="note">Mit Datum zeigt die jeweilige Säule oben an, wie viele Tage es noch bis zur Prüfung sind. Feld leer lassen = keine Anzeige.</p>
+
+    <div id="einstXmasBox" class="hide">
+      <h3>Weihnachtslook</h3>
+      <div class="einstKnoepfe"><button id="einstXmas"></button></div>
+    </div>
+
+    <h3>Lernstand sichern</h3>
+    <p class="note" style="margin:0 0 10px">Dein Lernstand – Bewertungen, Statistik, schwache Fragen, angefangene Prüfungen, Adventskalender und diese Einstellungen – wird <b>nur auf diesem Gerät</b> im Browser gespeichert. Er wird nicht automatisch übertragen: Handy und Tablet haben jeweils ihren eigenen Lernstand. Beim Löschen der Browserdaten oder bei einem neuen Gerät geht er verloren.</p>
+    <p class="note" style="margin:0 0 10px"><b>So überträgst oder sicherst du ihn:</b> „Lernstand teilen“ schickt die Datei direkt weiter (z. B. per AirDrop, Mail, WhatsApp oder „In Dateien sichern“). „Lernstand sichern“ speichert sie als Download. Auf dem anderen Gerät dann „Lernstand laden“ tippen und die Datei auswählen. Achtung: Laden ersetzt den Lernstand auf dem Zielgerät komplett.</p>
+    <div class="einstKnoepfe"><button id="teilenBtn" class="primary hide">Lernstand teilen</button></div>
+    <div class="einstKnoepfe" style="margin-top:8px"><button id="exportBtn">Lernstand sichern</button><button id="importBtn">Lernstand laden</button></div>
+    <input type="file" id="importDatei" accept=".json,application/json" class="hide">
+
+    <h3>Lernstand zurücksetzen</h3>
+    <p class="note" style="margin:0 0 10px">Löscht den Lernstand der gewählten Säule nur auf diesem Gerät.</p>
+    <div class="einstKnoepfe einstReset" id="einstReset"></div>
+    <p class="einstMeldung" id="einstMeldung"></p>
+  </div>
+</div>
 
 <section id="start">
   <div class="stack">
@@ -2814,6 +2880,7 @@ mark{background:var(--teal-soft);color:inherit;padding:0 2px;border-radius:2px}
 </section>
 
 <section id="patho" class="hide">
+  <div class="countdown hide" id="countdownPatho"></div>
   <div style="margin-top:18px">
     <div class="pKarte">
       <p class="pHinweis" id="pHinweis"></p>
@@ -2844,6 +2911,7 @@ mark{background:var(--teal-soft);color:inherit;padding:0 2px;border-radius:2px}
 </section>
 
 <section id="home" class="hide">
+  <div class="countdown hide" id="countdown"></div>
   <div class="card adventKarte" id="adventKarte"></div>
   <div class="stack">
     <div>
@@ -3420,6 +3488,7 @@ function home(){
   byId("home").classList.remove("hide");
   history(); zeigeFortschritt();
   if (typeof adventZeigen === "function") adventZeigen();
+  if (typeof countdownZeigen === "function") countdownZeigen("countdown", saeule);
   window.scrollTo(0,0);
 }
 
@@ -3898,7 +3967,7 @@ document.addEventListener("touchend", e => {
 startseite();
 
 // ---- Update-Prüfung: holt beim Öffnen und beim Zurückholen der App die aktuelle Version ----
-const APP_VERSION = "2026-11-28.12";
+const APP_VERSION = "2026-12-01.3";
 byId("versionInfo").textContent = "Stand " + APP_VERSION.slice(8,10) + "." + APP_VERSION.slice(5,7) + "." + APP_VERSION.slice(0,4) + " (" + APP_VERSION.split(".")[1] + ")";
 
 // ===== Weihnachtsedition: läuft automatisch vom 26.11. bis 10.01., danach altes Design =====
@@ -3923,8 +3992,13 @@ byId("versionInfo").textContent = "Stand " + APP_VERSION.slice(8,10) + "." + APP
     }
     document.body.appendChild(s);
   }
+  function umschalten(){ aus = !aus; try { localStorage.setItem("bao_xmas_aus", aus ? "1" : "0"); } catch(e) {} anwenden(); }
+  window.xmasUmschalten = umschalten;
+  window.xmasSaison = saison;
   function anwenden(){
     root.classList.toggle("xmas", saison && !aus);
+    const ex = document.getElementById("einstXmas");
+    if (ex) ex.textContent = aus ? "Weihnachtslook einschalten" : "Weihnachtslook ausschalten";
     if (saison && !aus) schnee();
     document.querySelectorAll(".xmasSchalter").forEach(k => {
       k.textContent = aus ? "Weihnachtslook einschalten" : "Weihnachtslook ausschalten";
@@ -3937,7 +4011,7 @@ byId("versionInfo").textContent = "Stand " + APP_VERSION.slice(8,10) + "." + APP
       if (!sec) return;
       const k = document.createElement("button");
       k.className = "xmasSchalter";
-      k.onclick = () => { aus = !aus; try { localStorage.setItem("bao_xmas_aus", aus ? "1" : "0"); } catch(e) {} anwenden(); };
+      k.onclick = umschalten;
       sec.appendChild(k);
     });
   }
@@ -4028,7 +4102,11 @@ function adventZeigen(){
   const kal = document.createElement("div");
   kal.className = "adventKal";
   let geoeffnet = 0, verpasst = 0;
-  for (let tag = 1; tag <= 24; tag++){
+  const reihe = Array.from({length: 24}, (_, i) => i + 1);
+  let zs = 0; const zk = "advent" + jahr + sk;
+  for (let i = 0; i < zk.length; i++) zs = (zs * 31 + zk.charCodeAt(i)) >>> 0;
+  for (let i = reihe.length - 1; i > 0; i--){ zs = (Math.imul(zs, 1664525) + 1013904223) >>> 0; const j = zs % (i + 1); [reihe[i], reihe[j]] = [reihe[j], reihe[i]]; }
+  for (const tag of reihe){
     const f = document.createElement("button");
     f.textContent = tag;
     if (tag > t){ f.className = "zu"; f.disabled = true; }
@@ -4048,6 +4126,151 @@ function adventZeigen(){
   karte.style.display = "";
 }
 (function(){
+})();
+// ===== Einstellungen: Schrift, Darstellung, Prüfungstermine, Weihnachtslook, Lernstand sichern/laden/zurücksetzen =====
+const SAEULEN_NAMEN = {parietal: "Parietal", cranio: "Cranio-Sacral", hirnnerven: "Hirnnerven", viszeral: "Viszeral", patho: "Pathologie"};
+function einstLesen(k){ try { return localStorage.getItem(k); } catch(e) { return null; } }
+function einstSchreiben(k, v){ try { if (v === null || v === "") localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(e) {} }
+function pruefDatum(s){
+  const v = einstLesen("bao_einst_datum_" + s);
+  if (!v || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return null;
+  const [y, m, d] = v.split("-").map(Number);
+  return new Date(y, m - 1, d);
+}
+function countdownText(s, mitName){
+  const dt = pruefDatum(s);
+  if (!dt) return null;
+  const h = new Date(); const heute = new Date(h.getFullYear(), h.getMonth(), h.getDate());
+  const tage = Math.round((dt - heute) / 86400000);
+  if (tage < 0) return null;
+  const datum = String(dt.getDate()).padStart(2, "0") + "." + String(dt.getMonth() + 1).padStart(2, "0") + "." + dt.getFullYear();
+  const was = mitName ? SAEULEN_NAMEN[s] + "-Prüfung" : "Prüfung";
+  return tage === 0 ? "<b>Heute</b> ist " + was + " – viel Erfolg!"
+    : tage === 1 ? "<b>Morgen</b> ist " + was + " (" + datum + ")"
+    : "Noch <b>" + tage + " Tage</b> bis zur " + was + " am " + datum;
+}
+function countdownZeigen(elId, s){
+  const el = document.getElementById(elId);
+  if (!el) return;
+  const liste = (s === "cranio" || s === "hirnnerven") ? ["cranio", "hirnnerven"] : [s];
+  const zeilen = liste.map(x => countdownText(x, liste.length > 1)).filter(Boolean);
+  if (!zeilen.length){ el.classList.add("hide"); return; }
+  el.innerHTML = zeilen.map(z => "<div>" + z + "</div>").join("");
+  el.classList.remove("hide");
+}
+(function(){
+  const ov = byId("einst");
+  const meldung = t => { byId("einstMeldung").textContent = t || ""; };
+  function segSetzen(id, wert){ byId(id).querySelectorAll("button").forEach(b => b.classList.toggle("aktiv", b.dataset.v === wert)); }
+  function schriftAnwenden(v){
+    const r = document.documentElement; r.classList.remove("fs-klein", "fs-gross");
+    if (v === "klein" || v === "gross") r.classList.add("fs-" + v);
+  }
+  function themeAnwenden(v){
+    const r = document.documentElement;
+    if (v === "hell") r.setAttribute("data-theme", "light");
+    else if (v === "dunkel") r.setAttribute("data-theme", "dark");
+    else r.removeAttribute("data-theme");
+  }
+  byId("segSchrift").querySelectorAll("button").forEach(b => b.onclick = () => {
+    einstSchreiben("bao_einst_schrift", b.dataset.v === "normal" ? null : b.dataset.v);
+    schriftAnwenden(b.dataset.v); segSetzen("segSchrift", b.dataset.v);
+  });
+  byId("segTheme").querySelectorAll("button").forEach(b => b.onclick = () => {
+    einstSchreiben("bao_einst_theme", b.dataset.v === "auto" ? null : b.dataset.v);
+    themeAnwenden(b.dataset.v); segSetzen("segTheme", b.dataset.v);
+  });
+  // Prüfungstermine je Säule
+  const termine = byId("einstTermine");
+  Object.keys(SAEULEN_NAMEN).forEach(s => {
+    const z = document.createElement("div"); z.className = "einstZeile";
+    const l = document.createElement("label"); l.textContent = SAEULEN_NAMEN[s]; l.htmlFor = "datum_" + s;
+    const i = document.createElement("input"); i.type = "date"; i.id = "datum_" + s;
+    i.onchange = () => { einstSchreiben("bao_einst_datum_" + s, i.value || null); };
+    z.append(l, i); termine.appendChild(z);
+  });
+  // Zurücksetzen je Säule
+  const RESET = [["parietal", "Parietal", ["parietal"]], ["cranio", "Cranio", ["cranio"]], ["hirnnerven", "Hirnnerven", ["hirnnerven"]], ["viszeral", "Viszeral", ["viszeral"]]];
+  const resetBox = byId("einstReset");
+  RESET.forEach(([k, name, saeulen]) => {
+    const b = document.createElement("button");
+    b.textContent = "↺ " + name;
+    b.onclick = () => {
+      if (!confirm("Lernstand für " + name + " wirklich löschen?\nBewertungen, Statistik und angefangene Prüfungen" + (k === "cranio" || k === "parietal" || k === "viszeral" ? " sowie der Adventskalender" : "") + " gehen auf diesem Gerät verloren.")) return;
+      try {
+        Object.keys(localStorage).forEach(key => {
+          if (saeulen.some(s => key === "bao_stats_" + s || key === "bao_hist_" + s || key === "bao_laufend_" + s || (key.indexOf("bao_advent_") === 0 && key.endsWith("_" + s)))) localStorage.removeItem(key);
+        });
+      } catch(e) {}
+      meldung("Lernstand für " + name + " zurückgesetzt.");
+    };
+    resetBox.appendChild(b);
+  });
+  // Weihnachtslook
+  byId("einstXmas").onclick = () => { if (window.xmasUmschalten) window.xmasUmschalten(); };
+  // Lernstand sichern
+  function lernstandDatei(){
+    const daten = {};
+    try { Object.keys(localStorage).forEach(k => { if (k.indexOf("bao_") === 0) daten[k] = localStorage.getItem(k); }); } catch(e) {}
+    const h = new Date();
+    const tag = h.getFullYear() + "-" + String(h.getMonth() + 1).padStart(2, "0") + "-" + String(h.getDate()).padStart(2, "0");
+    const inhalt = JSON.stringify({app: "BAO-Pruefung", stand: APP_VERSION, gesichert: h.toISOString(), daten: daten}, null, 1);
+    return {name: "BAO-Lernstand-" + tag + ".json", inhalt: inhalt};
+  }
+  function kannTeilen(){
+    try { return !!(navigator.canShare && navigator.canShare({files: [new File(["{}"], "t.json", {type: "application/json"})]})); } catch(e) { return false; }
+  }
+  byId("teilenBtn").classList.toggle("hide", !kannTeilen());
+  byId("teilenBtn").onclick = async () => {
+    const {name, inhalt} = lernstandDatei();
+    try {
+      await navigator.share({files: [new File([inhalt], name, {type: "application/json"})], title: "BAO-Lernstand"});
+      meldung("Lernstand geteilt.");
+    } catch(e) { if (!e || e.name !== "AbortError") meldung("Teilen hat nicht geklappt – nutze „Lernstand sichern“."); }
+  };
+  // Lernstand sichern (Download)
+  byId("exportBtn").onclick = () => {
+    const {name, inhalt} = lernstandDatei();
+    const url = URL.createObjectURL(new Blob([inhalt], {type: "application/json"}));
+    const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    meldung("Lernstand gesichert: " + name);
+  };
+  // Lernstand laden
+  byId("importBtn").onclick = () => byId("importDatei").click();
+  byId("importDatei").onchange = e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      let obj; try { obj = JSON.parse(r.result); } catch(err) { meldung("Die Datei konnte nicht gelesen werden."); return; }
+      if (!obj || obj.app !== "BAO-Pruefung" || !obj.daten || typeof obj.daten !== "object"){ meldung("Das ist keine Lernstand-Datei dieser App."); return; }
+      const keys = Object.keys(obj.daten).filter(k => k.indexOf("bao_") === 0 && typeof obj.daten[k] === "string");
+      if (!confirm("Lernstand aus der Datei laden?\nDer aktuelle Lernstand auf diesem Gerät wird dabei ersetzt.")) return;
+      try {
+        Object.keys(localStorage).forEach(k => { if (k.indexOf("bao_") === 0) localStorage.removeItem(k); });
+        keys.forEach(k => localStorage.setItem(k, obj.daten[k]));
+      } catch(err) { meldung("Speichern nicht möglich."); return; }
+      location.reload();
+    };
+    r.readAsText(f);
+    e.target.value = "";
+  };
+  function oeffnen(){
+    const sch = einstLesen("bao_einst_schrift"); segSetzen("segSchrift", sch === "klein" || sch === "gross" ? sch : "normal");
+    const th = einstLesen("bao_einst_theme"); segSetzen("segTheme", th === "hell" || th === "dunkel" ? th : "auto");
+    Object.keys(SAEULEN_NAMEN).forEach(s => { byId("datum_" + s).value = einstLesen("bao_einst_datum_" + s) || ""; });
+    byId("einstXmasBox").classList.toggle("hide", !window.xmasSaison);
+    meldung("");
+    ov.classList.remove("hide");
+  }
+  function schliessen(){
+    ov.classList.add("hide");
+    if (!byId("home").classList.contains("hide")) countdownZeigen("countdown", saeule);
+    if (!byId("patho").classList.contains("hide")) countdownZeigen("countdownPatho", "patho");
+  }
+  byId("einstBtn").onclick = oeffnen;
+  byId("einstZu").onclick = schliessen;
+  ov.addEventListener("click", e => { if (e.target === ov) schliessen(); });
 })();
 let neueVersion = null, letzteUpdatePruefung = 0;
 function aufNeueVersionWechseln(){
@@ -5797,6 +6020,7 @@ const PATHO_GLIEDERUNG = [
   $("waehlePatho").onclick = () => {
     ["start","home","exam","result","cranioWahl"].forEach(id => $(id).classList.add("hide"));
     $("patho").classList.remove("hide");
+    if (typeof countdownZeigen === "function") countdownZeigen("countdownPatho", "patho");
     $("titel").textContent = "Pathologie-Prüfung";
     $("count").textContent = PATHO_SYMPTOME.length + " Symptome · " + PATHO_KB.length + " Krankheitsbilder";
     window.scrollTo(0,0);
