@@ -246,10 +246,26 @@ html.fs-gross{font-size:18px}
 .einstZeile input[type=date]{font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
 .einstKnoepfe{display:flex;gap:8px;flex-wrap:wrap}
 .einstKnoepfe button{flex:1;min-width:140px}
-.einstReset button{color:var(--flag)}
+.einstKnoepfe.einstReset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.einstReset button{color:var(--flag);min-width:0;width:100%}
 .einstMeldung{font-size:.85rem;color:var(--teal);margin:8px 0 0;min-height:1.2em}
 .countdown{display:block;margin:0 0 14px;padding:10px 14px;border-radius:10px;background:var(--teal-soft);color:var(--ink);font-size:.92rem}
 .countdown b{color:var(--teal);font-size:1.05rem}
+/* Home-Bildschirm, Willkommen, Sicherungs-Hinweis */
+.homeSchritte{display:flex;align-items:flex-start;justify-content:center;gap:6px;margin:10px 0 6px;flex-wrap:nowrap}
+.homeSchritt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:.78rem;color:var(--muted)}
+.homeSchritt .bild{width:100%;max-width:120px;height:64px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.homeSchritt .bild svg{height:40px;width:auto}
+.homePfeil{color:var(--teal);font-size:1.2rem;flex:0 0 auto;margin-top:18px}
+.homeText{font-size:.9rem;margin:6px 0 0}
+.homeText ol{margin:6px 0 0;padding-left:20px}
+.homeOk{display:flex;align-items:center;gap:8px;color:var(--teal);font-weight:600;font-size:.92rem}
+.sicherHinweis{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);border-left:4px solid var(--amber);background:var(--surface)}
+.sicherHinweis p{margin:0;flex:1 1 220px;font-size:.92rem}
+.sicherHinweis .knoepfe{display:flex;gap:8px}
+.sicherHinweis button{padding:8px 12px}
+.sicherHinweis.hide,.countdown.hide{display:none}
+.wkTitel{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:1.35rem;margin:0 0 4px}
 /* Weihnachten 2: Adventskalender, Lichterkette, Feier, Symbole, Schlitten */
 .adventKarte{display:none}
 .xmas .adventKarte{display:block;margin-bottom:14px;border-left:4px solid #1F6B45}
@@ -306,9 +322,35 @@ html.fs-gross{font-size:18px}
   <h1 id="titel">Osteopathie-Prüfung BAO</h1>
   <div class="kopfRechts"><span class="sub" id="count"></span><button id="einstBtn" aria-label="Einstellungen" title="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
 </header>
+<div class="einstOverlay hide" id="willkommen" role="dialog" aria-modal="true" aria-label="Willkommen">
+  <div class="einstPanel">
+    <p class="wkTitel">Willkommen in der BAO-Prüfungs-App</p>
+    <p class="note" style="margin-top:0">Ein paar kurze Infos, dann kann es losgehen. Alles findest du später auch über das Zahnrad oben rechts.</p>
+    <div id="wkHomeBox">
+      <h3>1. App auf den Home-Bildschirm legen</h3>
+      <div id="wkHome"></div>
+    </div>
+    <h3 id="wkSpeicherTitel">2. So wird dein Lernfortschritt gespeichert</h3>
+    <div class="homeText">
+      <ul style="margin:0;padding-left:20px">
+        <li>Dein Lernfortschritt (Bewertungen, Statistik, schwache Fragen, angefangene Prüfungen) wird <b>in den Browserdaten dieses Geräts</b> gespeichert – nicht im Internet und ohne Konto.</li>
+        <li>Er gilt deshalb <b>nur für dieses Gerät</b>: Handy, Tablet und Computer haben jeweils ihren eigenen Lernstand. Er wird nicht automatisch übertragen.</li>
+        <li>Wenn du die Browserdaten löschst oder ein neues Gerät nutzt, ist er weg.</li>
+        <li>Deshalb kannst du ihn über das <b>Zahnrad → „Lernstand teilen“ / „Lernstand sichern“</b> als Datei <b>exportieren und speichern</b> – und auf einem anderen Gerät mit <b>„Lernstand laden“</b> wieder einlesen. Die App erinnert dich alle 14 Tage daran.</li>
+      </ul>
+    </div>
+    <h3 id="wkTermineTitel">3. Wann ist deine nächste Prüfung?</h3>
+    <div id="wkTermine"></div>
+    <p class="note">Dann zeigt dir die jeweilige Säule, wie viele Tage es noch sind. Was du nicht weißt, lässt du einfach leer.</p>
+    <div class="einstKnoepfe" style="margin-top:16px"><button class="primary" id="wkFertig">Los geht's</button></div>
+  </div>
+</div>
 <div class="einstOverlay hide" id="einst" role="dialog" aria-modal="true" aria-label="Einstellungen">
   <div class="einstPanel">
     <div class="einstKopf"><h2>Einstellungen</h2><button id="einstZu">Fertig</button></div>
+
+    <h3>App auf den Home-Bildschirm</h3>
+    <div id="einstHome"></div>
 
     <h3>Schriftgröße</h3>
     <div class="seg" id="segSchrift"><button data-v="klein">Klein</button><button data-v="normal">Normal</button><button data-v="gross">Groß</button></div>
@@ -323,7 +365,7 @@ html.fs-gross{font-size:18px}
 
     <div id="einstXmasBox" class="hide">
       <h3>Weihnachtslook</h3>
-      <div class="einstKnoepfe"><button id="einstXmas"></button></div>
+      <div class="einstKnoepfe"><button id="einstXmas" class="primary"></button></div>
     </div>
 
     <h3>Lernstand sichern</h3>
@@ -341,6 +383,7 @@ html.fs-gross{font-size:18px}
 </div>
 
 <section id="start">
+  <div class="sicherHinweis hide" id="sicherHinweis"></div>
   <div class="stack">
     <div class="card big" id="waehleParietal">
       <p class="q" style="margin-bottom:4px">Parietale Osteopathie</p>
@@ -3878,6 +3921,7 @@ function startseite(){
   byId("cranioWahl").classList.add("hide");
   byId("start").classList.remove("hide");
   fortsetzenKarte();
+  if (typeof sicherHinweisPruefen === "function") sicherHinweisPruefen();
   byId("steckbriefe").classList.add("hide");
   byId("knochenSB").classList.add("hide");
   byId("titel").textContent = "Osteopathie-Prüfung BAO";
@@ -3967,7 +4011,7 @@ document.addEventListener("touchend", e => {
 startseite();
 
 // ---- Update-Prüfung: holt beim Öffnen und beim Zurückholen der App die aktuelle Version ----
-const APP_VERSION = "2026-12-01.3";
+const APP_VERSION = "2026-12-01.7";
 byId("versionInfo").textContent = "Stand " + APP_VERSION.slice(8,10) + "." + APP_VERSION.slice(5,7) + "." + APP_VERSION.slice(0,4) + " (" + APP_VERSION.split(".")[1] + ")";
 
 // ===== Weihnachtsedition: läuft automatisch vom 26.11. bis 10.01., danach altes Design =====
@@ -4181,14 +4225,7 @@ function countdownZeigen(elId, s){
     themeAnwenden(b.dataset.v); segSetzen("segTheme", b.dataset.v);
   });
   // Prüfungstermine je Säule
-  const termine = byId("einstTermine");
-  Object.keys(SAEULEN_NAMEN).forEach(s => {
-    const z = document.createElement("div"); z.className = "einstZeile";
-    const l = document.createElement("label"); l.textContent = SAEULEN_NAMEN[s]; l.htmlFor = "datum_" + s;
-    const i = document.createElement("input"); i.type = "date"; i.id = "datum_" + s;
-    i.onchange = () => { einstSchreiben("bao_einst_datum_" + s, i.value || null); };
-    z.append(l, i); termine.appendChild(z);
-  });
+  terminFelderBauen(byId("einstTermine"), "datum_");
   // Zurücksetzen je Säule
   const RESET = [["parietal", "Parietal", ["parietal"]], ["cranio", "Cranio", ["cranio"]], ["hirnnerven", "Hirnnerven", ["hirnnerven"]], ["viszeral", "Viszeral", ["viszeral"]]];
   const resetBox = byId("einstReset");
@@ -4225,6 +4262,7 @@ function countdownZeigen(elId, s){
     const {name, inhalt} = lernstandDatei();
     try {
       await navigator.share({files: [new File([inhalt], name, {type: "application/json"})], title: "BAO-Lernstand"});
+      sicherungMerken();
       meldung("Lernstand geteilt.");
     } catch(e) { if (!e || e.name !== "AbortError") meldung("Teilen hat nicht geklappt – nutze „Lernstand sichern“."); }
   };
@@ -4234,8 +4272,10 @@ function countdownZeigen(elId, s){
     const url = URL.createObjectURL(new Blob([inhalt], {type: "application/json"}));
     const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
+    sicherungMerken();
     meldung("Lernstand gesichert: " + name);
   };
+  window.lernstandSichern = () => { if (kannTeilen()) byId("teilenBtn").click(); else byId("exportBtn").click(); };
   // Lernstand laden
   byId("importBtn").onclick = () => byId("importDatei").click();
   byId("importDatei").onchange = e => {
@@ -4259,18 +4299,103 @@ function countdownZeigen(elId, s){
     const sch = einstLesen("bao_einst_schrift"); segSetzen("segSchrift", sch === "klein" || sch === "gross" ? sch : "normal");
     const th = einstLesen("bao_einst_theme"); segSetzen("segTheme", th === "hell" || th === "dunkel" ? th : "auto");
     Object.keys(SAEULEN_NAMEN).forEach(s => { byId("datum_" + s).value = einstLesen("bao_einst_datum_" + s) || ""; });
+    homeBlockBauen(byId("einstHome"));
     byId("einstXmasBox").classList.toggle("hide", !window.xmasSaison);
     meldung("");
     ov.classList.remove("hide");
   }
   function schliessen(){
     ov.classList.add("hide");
+    sicherHinweisPruefen();
     if (!byId("home").classList.contains("hide")) countdownZeigen("countdown", saeule);
     if (!byId("patho").classList.contains("hide")) countdownZeigen("countdownPatho", "patho");
   }
   byId("einstBtn").onclick = oeffnen;
   byId("einstZu").onclick = schliessen;
   ov.addEventListener("click", e => { if (e.target === ov) schliessen(); });
+})();
+// ===== Home-Bildschirm, Willkommen beim ersten Start, Erinnerung ans Sichern =====
+function terminFelderBauen(container, prefix){
+  container.innerHTML = "";
+  Object.keys(SAEULEN_NAMEN).forEach(s => {
+    const z = document.createElement("div"); z.className = "einstZeile";
+    const l = document.createElement("label"); l.textContent = SAEULEN_NAMEN[s]; l.htmlFor = prefix + s;
+    const i = document.createElement("input"); i.type = "date"; i.id = prefix + s;
+    i.value = einstLesen("bao_einst_datum_" + s) || "";
+    i.onchange = () => { einstSchreiben("bao_einst_datum_" + s, i.value || null); };
+    z.append(l, i); container.appendChild(z);
+  });
+}
+function sicherungMerken(){ einstSchreiben("bao_letzte_sicherung", new Date().toISOString()); einstSchreiben("bao_sicher_spaeter", null); }
+let installEreignis = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEreignis = e; document.querySelectorAll(".homeBlock").forEach(el => homeBlockBauen(el.parentNode)); });
+window.addEventListener("appinstalled", () => { installEreignis = null; document.querySelectorAll(".homeBlock").forEach(el => homeBlockBauen(el.parentNode)); });
+function istInstalliert(){ return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; }
+function geraet(){
+  const ua = navigator.userAgent || "";
+  if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "ios";
+  if (/Android/i.test(ua)) return "android";
+  return "pc";
+}
+const SVG_TEILEN = '<svg viewBox="0 0 24 24" fill="none" stroke="#1F7AE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/><path d="M12 3v12"/><path d="M8.5 6.5 12 3l3.5 3.5"/></svg>';
+const SVG_PUNKTE = '<svg viewBox="0 0 24 24" fill="#5A6D7C"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
+const SVG_PLUS = '<svg viewBox="0 0 150 40"><rect x="1" y="4" width="148" height="32" rx="7" fill="#fff" stroke="#C8D3DA"/><text x="10" y="25" font-family="system-ui,sans-serif" font-size="11" fill="#16212B">Zum Home-Bildschirm</text><rect x="126" y="12" width="16" height="16" rx="3" fill="none" stroke="#16212B" stroke-width="1.6"/><path d="M134 16v8M130 20h8" stroke="#16212B" stroke-width="1.6"/></svg>';
+const SVG_INSTALL = '<svg viewBox="0 0 150 40"><rect x="1" y="4" width="148" height="32" rx="7" fill="#fff" stroke="#C8D3DA"/><text x="10" y="25" font-family="system-ui,sans-serif" font-size="12.5" fill="#16212B">App installieren</text><path d="M134 11v13M128 19l6 6 6-6M127 29h14" fill="none" stroke="#16212B" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const SVG_APP = '<svg viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="9" fill="#1F6F6A"/><text x="20" y="25" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#fff">BAO</text></svg>';
+function homeBlockBauen(container){
+  if (!container) return;
+  const g = geraet();
+  let html = '<div class="homeBlock">';
+  if (istInstalliert()){
+    html += '<p class="homeOk">✓ Die App ist auf diesem Gerät bereits installiert.</p>';
+  } else {
+    const s1 = g === "android" ? SVG_PUNKTE : SVG_TEILEN;
+    const s2 = g === "android" ? SVG_INSTALL : SVG_PLUS;
+    html += '<div class="homeSchritte">'
+      + '<div class="homeSchritt"><div class="bild">' + s1 + '</div>' + (g === "android" ? "Menü ⋮" : "Teilen") + '</div><span class="homePfeil">→</span>'
+      + '<div class="homeSchritt"><div class="bild" style="padding:0 6px">' + s2 + '</div>' + (g === "android" ? "App installieren" : "Zum Home-Bildschirm") + '</div><span class="homePfeil">→</span>'
+      + '<div class="homeSchritt"><div class="bild">' + SVG_APP + '</div>Fertig</div></div>';
+    if (installEreignis) html += '<div class="einstKnoepfe" style="margin-top:8px"><button class="primary homeInstall">App installieren</button></div>';
+    html += '<div class="homeText">';
+    if (g === "ios") html += 'Dann öffnet sich die App wie eine normale App – ohne Adresszeile, und <b>dein Lernstand ist besser geschützt</b>.<ol><li>Seite in <b>Safari</b> öffnen.</li><li>Auf <b>Teilen</b> tippen (Quadrat mit Pfeil – unten in der Leiste oder im Menü <b>„…“</b>).</li><li><b>„Zum Home-Bildschirm“</b> wählen (evtl. nach unten scrollen) und <b>„Hinzufügen“</b> tippen.</li></ol>';
+    else if (g === "android") html += 'Dann öffnet sich die App wie eine normale App – ohne Adresszeile.<ol><li>In <b>Chrome</b> oben rechts auf <b>⋮</b> tippen.</li><li><b>„App installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b> wählen.</li><li>Mit <b>„Installieren“</b> bestätigen.</li></ol>';
+    else html += 'Am Computer: In <b>Chrome/Edge</b> in der Adresszeile auf das Installations-Symbol klicken; in <b>Safari (Mac)</b> über <b>Ablage → Zum Dock hinzufügen</b>. Am Handy siehe Anleitung beim Öffnen auf dem Handy.';
+    html += '</div>';
+  }
+  html += '</div>';
+  container.innerHTML = html;
+  const b = container.querySelector(".homeInstall");
+  if (b) b.onclick = async () => { try { installEreignis.prompt(); await installEreignis.userChoice; } catch(e) {} installEreignis = null; homeBlockBauen(container); };
+}
+function sicherHinweisPruefen(){
+  const el = byId("sicherHinweis"); if (!el) return;
+  let hatDaten = false;
+  try { hatDaten = Object.keys(localStorage).some(k => /^bao_(stats|hist)_/.test(k) && (localStorage.getItem(k) || "").length > 2); } catch(e) {}
+  const basis = [einstLesen("bao_letzte_sicherung"), einstLesen("bao_sicher_spaeter"), einstLesen("bao_erststart")].filter(Boolean).map(v => new Date(v).getTime()).filter(x => !isNaN(x));
+  const seit = basis.length ? Math.floor((Date.now() - Math.max(...basis)) / 86400000) : 0;
+  if (!hatDaten || seit < 14){ el.classList.add("hide"); return; }
+  const letzte = einstLesen("bao_letzte_sicherung");
+  const tage = letzte ? Math.floor((Date.now() - new Date(letzte).getTime()) / 86400000) : null;
+  el.innerHTML = '<p>' + (tage !== null ? 'Deine letzte Sicherung ist <b>' + tage + ' Tage</b> her.' : 'Du hast deinen Lernstand <b>noch nie gesichert</b>.') + ' Jetzt sichern, damit nichts verloren geht?</p><div class="knoepfe"><button class="primary" id="shJetzt">Jetzt sichern</button><button id="shSpaeter">Später</button></div>';
+  el.classList.remove("hide");
+  byId("shJetzt").onclick = () => { if (window.lernstandSichern) window.lernstandSichern(); setTimeout(sicherHinweisPruefen, 600); };
+  byId("shSpaeter").onclick = () => { einstSchreiben("bao_sicher_spaeter", new Date().toISOString()); el.classList.add("hide"); };
+}
+(function(){
+  if (!einstLesen("bao_erststart")) einstSchreiben("bao_erststart", new Date().toISOString());
+  const wk = byId("willkommen");
+  if (!einstLesen("bao_willkommen")){
+    if (istInstalliert()){ byId("wkHomeBox").classList.add("hide"); byId("wkSpeicherTitel").textContent = "1. So wird dein Lernfortschritt gespeichert"; byId("wkTermineTitel").textContent = "2. Wann ist deine nächste Prüfung?"; }
+    else homeBlockBauen(byId("wkHome"));
+    terminFelderBauen(byId("wkTermine"), "wkDatum_");
+    wk.classList.remove("hide");
+  }
+  byId("wkFertig").onclick = () => {
+    einstSchreiben("bao_willkommen", "1");
+    wk.classList.add("hide");
+    if (!byId("home").classList.contains("hide")) countdownZeigen("countdown", saeule);
+  };
+  sicherHinweisPruefen();
 })();
 let neueVersion = null, letzteUpdatePruefung = 0;
 function aufNeueVersionWechseln(){
