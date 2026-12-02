@@ -2977,7 +2977,7 @@ html.fs-gross{font-size:18px}
     </div>
     <div class="card" id="hnKarte" style="display:none">
       <p class="q">Hirnnerven-Prüfung</p>
-      <p class="note" style="margin-top:-6px">Je 1× X, IX, VII, V, Foramina, vegetativ, Patientenfall + 3 weitere, je 2 Punkte</p>
+      <p class="note" style="margin-top:-6px">2× X, je 1× IX, VII, V, Foramina, vegetativ, 2 Fälle + 1 weitere, je 2 Punkte</p>
       <div class="ausricht" style="margin-top:12px">
         <button class="primary" id="startHN">Prüfung starten</button>
         <label class="knopfschalter">
@@ -3160,7 +3160,8 @@ const HN_NERV = {
   "X": [1,10,14,29,31,41,42,50,51,73,74,75],
   "XI": [13,76,77,78,81]
 };
-// Hirnnerven-Prüfung: je 1× X, IX, VII, V, Foramina eines Knochens, vegetativ, Patientenfall + 3× zufällig aus den übrigen Fragen (VIII, XI, Dura …)
+// Hirnnerven-Prüfung (nach den echten Prüfungen 2019, 2025 und ?):
+// 2× Vagus, je 1× IX, VII, V, 1× Foramina eines Knochens, 1× vegetativ, 2 Patientenfälle, 1× zufällig (auch VIII, XI, Dura …)
 const HN_FORAMINA = [9, 16, 22, 35, 47, 36.1, 36.2, 36.3, 36.4, 36.5, 36.6];
 const HN_VEGETATIV = [1, 5, 18, 33, 45, 61, 83];
 function buildHN(){
@@ -3187,16 +3188,13 @@ function buildHN(){
   };
   const normal = q => !istFall(q) && !istForamen(q) && !istVeg(q);
   const ausNerv = n => topf.filter(q => HN_NERV[n].includes(nr(q)) && normal(q));
-  nimm(ausNerv("X")); nimm(ausNerv("IX")); nimm(ausNerv("VII")); nimm(ausNerv("V"));
+  nimm(ausNerv("X")); nimm(ausNerv("X"));
+  nimm(ausNerv("IX")); nimm(ausNerv("VII")); nimm(ausNerv("V"));
   nimm(topf.filter(istForamen));
   nimm(topf.filter(istVeg));
   const faelle = topf.filter(istFall).concat(extraFaelle);
-  nimm(faelle);
-  // 3 zufällige aus den übrigen Fragen (nicht V/VII/IX/X, keine Fälle, Foramina oder vegetativen)
-  const haupt = ["V", "VII", "IX", "X"].flatMap(n => HN_NERV[n]);
-  const uebrige = topf.filter(q => normal(q) && !haupt.includes(nr(q)));
-  for (let i = 0; i < 3; i++) nimm(uebrige);
-  // notfalls auffüllen
+  nimm(faelle); nimm(faelle);
+  // 1 zufällige Frage aus dem Rest (keine weiteren Fälle), notfalls auffüllen
   while (out.length < 10 && nimm(topf.filter(q => !istFall(q)))) {}
   while (out.length < 10 && nimm(topf.concat(extraFaelle))) {}
   return out;
@@ -3619,7 +3617,7 @@ function waehle(s){
       : s === "viszeral"
         ? "10 Fragen: je eine zu Embryologie/Peritoneum, Dünndarm, Magen, Duodenum, Ösophagus, Caecum/Colon/Sigmoideum, Leber/Gallenwege, Milz, Nervensystem/Gefäße und praktischem Anteil."
       : s === "hirnnerven"
-        ? "Je 1× X, IX, VII, V, Foramina, vegetativ, Patientenfall + 3 weitere, je 2 Punkte"
+        ? "2× X, je 1× IX, VII, V, Foramina, vegetativ, 2 Fälle + 1 weitere, je 2 Punkte"
         : "";
   const sel = byId("chapter");
   sel.innerHTML = "";
@@ -4001,7 +3999,7 @@ document.addEventListener("touchend", e => {
 startseite();
 
 // ---- Update-Prüfung: holt beim Öffnen und beim Zurückholen der App die aktuelle Version ----
-const APP_VERSION = "2026-12-02.7";
+const APP_VERSION = "2026-12-02.6";
 byId("versionInfo").textContent = "Stand " + APP_VERSION.slice(8,10) + "." + APP_VERSION.slice(5,7) + "." + APP_VERSION.slice(0,4) + " (" + APP_VERSION.split(".")[1] + ")";
 
 // ===== Weihnachtsedition: läuft automatisch vom 26.11. bis 10.01., danach altes Design =====
