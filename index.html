@@ -3177,20 +3177,25 @@ const HN_NERV = {
   "X": [1,10,14,29,31,41,42,50,51,73,74,75],
   "XI": [13,76,77,78,81]
 };
-// Hirnnerven-Prüfung: je 1 Frage zu V, VII, VIII, IX, X, XI + 1 Patientenfrage + Rest zufällig; kein Nerv mehr als 2×
+// Hirnnerven-Prüfung (nach den echten Prüfungen 2019, 2025 und ?):
+// 2× Vagus, je 1× IX, VII, V, 1× Foramina eines Knochens, 1× vegetativ, 2 Patientenfälle, 1× zufällig (auch VIII, XI, Dura …)
+const HN_FORAMINA = [9, 16, 22, 35, 47, 36.1, 36.2, 36.3, 36.4, 36.5, 36.6];
+const HN_VEGETATIV = [1, 5, 18, 33, 45, 61, 83];
 function buildHN(){
   const topf = DATA.filter(q => q.saeule === "hirnnerven" && !q.offen);
   const nr = q => +q.id.replace(/^HN-/, "");
   // Patientenfragen zu Hirnnerven aus dem Cranio-Katalog, die es im Hirnnerven-Katalog nicht gibt (mit zugehörigem Nerv)
   const CRANIO_HN_FAELLE = {"Cranio-97": "VIII", "Cranio-99": "VII"};
   const extraFaelle = DATA.filter(q => CRANIO_HN_FAELLE[q.id]);
-  const istFall = q => CRANIO_HN_FAELLE[q.id] || (q.saeule === "hirnnerven" && HN_FAELLE.includes(nr(q)));
+  const istFall = q => !!CRANIO_HN_FAELLE[q.id] || (q.saeule === "hirnnerven" && HN_FAELLE.includes(nr(q)));
+  const istForamen = q => q.saeule === "hirnnerven" && HN_FORAMINA.includes(nr(q));
+  const istVeg = q => q.saeule === "hirnnerven" && HN_VEGETATIV.includes(nr(q));
   const nerv = q => CRANIO_HN_FAELLE[q.id] || (q.saeule === "hirnnerven" ? Object.keys(HN_NERV).find(k => HN_NERV[k].includes(nr(q))) : null) || null;
   const out = [];
   const zahl = n => out.filter(q => nerv(q) === n).length;
-  const knochen36 = q => Math.floor(nr(q)) === 36;
-  const trigeminus62 = q => Math.floor(nr(q)) === 62;
-  const erlaubt = q => !out.includes(q) && (!nerv(q) || zahl(nerv(q)) < 2) && !(knochen36(q) && out.some(knochen36)) && !(trigeminus62(q) && out.some(trigeminus62));
+  const grenze = n => n === "X" ? 3 : 2;
+  const gruppe = q => { const n = nr(q); return Math.floor(n) === 36 ? "36" : Math.floor(n) === 62 ? "62" : (n === 4 || n === 17) ? "saug" : null; };
+  const erlaubt = q => !out.includes(q) && (!nerv(q) || zahl(nerv(q)) < grenze(nerv(q))) && !(gruppe(q) && out.some(o => gruppe(o) === gruppe(q)));
   const nimm = liste => {
     const frei = liste.filter(erlaubt);
     if (!frei.length) return false;
@@ -3198,10 +3203,17 @@ function buildHN(){
     out.push(pick(k.length ? k : frei));
     return true;
   };
-  // Pflichtfragen je Nerv ohne Patientenfälle, damit es bei genau einem Fall bleibt
-  Object.values(HN_NERV).forEach(nrn => nimm(topf.filter(q => nrn.includes(nr(q)) && !istFall(q))));
-  nimm(topf.filter(istFall).concat(extraFaelle));
+  const normal = q => !istFall(q) && !istForamen(q) && !istVeg(q);
+  const ausNerv = n => topf.filter(q => HN_NERV[n].includes(nr(q)) && normal(q));
+  nimm(ausNerv("X")); nimm(ausNerv("X"));
+  nimm(ausNerv("IX")); nimm(ausNerv("VII")); nimm(ausNerv("V"));
+  nimm(topf.filter(istForamen));
+  nimm(topf.filter(istVeg));
+  const faelle = topf.filter(istFall).concat(extraFaelle);
+  nimm(faelle); nimm(faelle);
+  // 1 zufällige Frage aus dem Rest (keine weiteren Fälle), notfalls auffüllen
   while (out.length < 10 && nimm(topf.filter(q => !istFall(q)))) {}
+  while (out.length < 10 && nimm(topf.concat(extraFaelle))) {}
   return out;
 }
 
@@ -4026,7 +4038,7 @@ document.addEventListener("touchend", e => {
 startseite();
 
 // ---- Update-Prüfung: holt beim Öffnen und beim Zurückholen der App die aktuelle Version ----
-const APP_VERSION = "2026-12-02.2";
+const APP_VERSION = "2026-12-02.3";
 byId("versionInfo").textContent = "Stand " + APP_VERSION.slice(8,10) + "." + APP_VERSION.slice(5,7) + "." + APP_VERSION.slice(0,4) + " (" + APP_VERSION.split(".")[1] + ")";
 
 // ===== Weihnachtsedition: läuft automatisch vom 26.11. bis 10.01., danach altes Design =====
