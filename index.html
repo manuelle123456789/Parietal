@@ -3353,9 +3353,15 @@ function card(q, i, examMode){
   const ans = document.createElement("div");
   ans.className = "a hidden";
   renderAntwort(ans, q.antwort || "Keine Antwort hinterlegt.");
+  // Beim Schließen einer langen Antwort zurück zur Frage scrollen, wenn sie oben aus dem Bild ist
+  const zurFrage = () => {
+    const oben = el.getBoundingClientRect().top;
+    if (oben < 0) window.scrollTo({top: window.scrollY + oben - 12, behavior: "smooth"});
+  };
   btn.onclick = () => {
     const offen = !ans.classList.toggle("hidden");
     btn.textContent = offen ? "Antwort verbergen" : "Antwort zeigen";
+    if (!offen) zurFrage();
   };
   if (mode === "suche" && suchwort.length){
     markiere(frage, suchwort);
@@ -3367,6 +3373,7 @@ function card(q, i, examMode){
     if (e.target.closest("button")) return;
     ans.classList.add("hidden");
     btn.textContent = "Antwort zeigen";
+    zurFrage();
   });
   if (examMode){
     const sc = document.createElement("div");
@@ -4013,7 +4020,7 @@ document.addEventListener("touchend", e => {
 startseite();
 
 // ---- Update-Prüfung: holt beim Öffnen und beim Zurückholen der App die aktuelle Version ----
-const APP_VERSION = "2026-12-11.1";
+const APP_VERSION = "2026-12-13.1";
 byId("versionInfo").textContent = "Stand " + APP_VERSION.slice(8,10) + "." + APP_VERSION.slice(5,7) + "." + APP_VERSION.slice(0,4) + " (" + APP_VERSION.split(".")[1] + ")";
 
 // ===== Weihnachtsedition: läuft automatisch vom 26.11. bis 10.01., danach altes Design =====
